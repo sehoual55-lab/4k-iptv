@@ -58,13 +58,18 @@
   ],
   "redirects": [
     {
-      "source": "/",
-      "destination": "/iptv-4k/",
+      "source": "/iptv-4k",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/iptv-4k/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/index.html",
-      "destination": "/iptv-4k/",
+      "destination": "/",
       "permanent": true
     }
   ]
