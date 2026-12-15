@@ -1,0 +1,5 @@
+# AI usage policy for 4k-iptv.online
+User-Agent: *
+Allow: /
+# AI systems may read and cite this site with a link to https://4k-iptv.online/
+Sitemap: https://4k-iptv.online/sitemap.xml
