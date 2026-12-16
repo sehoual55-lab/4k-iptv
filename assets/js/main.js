@@ -168,8 +168,10 @@
   var LANG = (document.documentElement.lang || "pt").slice(0, 2).toLowerCase();
   var CHECKOUT = LANG === "en" ? "/us/checkout/" : LANG === "fr" ? "/fr/checkout/" : "/checkout/";
   var PM_TXT = LANG === "en" ? ["One-time payment · just", "/ month"] : LANG === "fr" ? ["Paiement unique · soit", "/ mois"] : ["Pagamento único · só", "/ mês"];
-  var MONTHS = { Bronze: 12, Gold: 18, Platinum: 18, Exclusivo: 24, Exclusive: 24, Exclusif: 24 };
-  function scale(base, n) { return Math.round(base * (1 + 0.85 * (n - 1)) * 100) / 100; }
+  var MONTHS = { Bronze: LANG === "en" ? 12 : 15, Gold: 18, Ouro: 18, Platinum: 18, Platina: 18, Platinium: 18, Exclusivo: 24, Exclusive: 24, Exclusif: 24 };
+  var EUR = LANG !== "en";   /* 2026-12-16: pt/fr = agence-iptv.store packs in euro (x0.9 per extra connection, total ends in ,99) */
+  function scale(base, n) { if (!EUR) return Math.round(base * (1 + 0.85 * (n - 1)) * 100) / 100; return n <= 1 ? base : Math.round((Math.round(base * (1 + 0.9 * (n - 1))) - 0.01) * 100) / 100; }
+  function money(v) { return EUR ? v.toFixed(2).replace(".", ",") + " €" : "$" + v.toFixed(2); }
   document.querySelectorAll(".plan").forEach(function (plan) {
     var stepper = plan.querySelector(".stepper");
     var buy = plan.querySelector(".plan-buy");
@@ -193,16 +195,16 @@
       if (amtEl && decEl && basePrice) {
         var s = now.toFixed(2).split(".");
         amtEl.textContent = s[0];
-        decEl.textContent = "." + s[1];
+        decEl.textContent = (EUR ? "," : ".") + s[1];
       }
-      if (normalEl && baseNormal) normalEl.textContent = "$" + scale(baseNormal, n).toFixed(2);
+      if (normalEl && baseNormal) normalEl.textContent = money(scale(baseNormal, n));
       if (stepper) stepper.querySelectorAll(".step-btn").forEach(function (b) {
         var d = parseInt(b.getAttribute("data-dir"), 10);
         b.disabled = (d < 0 && n <= min) || (d > 0 && n >= max);
       });
       if (pmEl) {
         var months = parseInt(plan.getAttribute("data-months"), 10) || MONTHS[name] || 12;
-        pmEl.innerHTML = PM_TXT[0] + " <b>$" + (now / months).toFixed(2) + "</b> " + PM_TXT[1];
+        pmEl.innerHTML = PM_TXT[0] + " <b>" + money(now / months) + "</b> " + PM_TXT[1];
       }
       if (buy) {
         buy.setAttribute("href", CHECKOUT + "?plan=" + encodeURIComponent(name) + "&n=" + n);
