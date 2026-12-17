@@ -1,5 +1,5 @@
 /* wa-only (2026-12-17, owner: no checkout any more) \u2014 every plan / buy / order button opens WhatsApp in a new tab with
-   "I want plan X (price), how can I pay?" in the page language. General WhatsApp contact links stay as they are.
+   "I want plan X (price), how can I pay? (4k-iptv.online)" in the page language. General WhatsApp contact links stay as they are.
    Nothing is sent anywhere else (no e-mail, no notification). */
 (function () {
   "use strict";
@@ -23,12 +23,12 @@
   var CONN = { de: ["Verbindung", "Verbindungen"], es: ["conexi\u00f3n", "conexiones"], pt: ["conex\u00e3o", "conex\u00f5es"], tr: ["ba\u011flant\u0131", "ba\u011flant\u0131"],
                fr: ["connexion", "connexions"], en: ["connection", "connections"], nl: ["verbinding", "verbindingen"] };
   var MSG = {
-    de: ["Hallo, ich m\u00f6chte das Paket {p}{x}, wie kann ich bezahlen?", "Hallo, ich m\u00f6chte ein IPTV-Abo, wie kann ich bezahlen?"],
-    es: ["Hola, quiero el plan {p}{x}, \u00bfc\u00f3mo puedo pagar?", "Hola, quiero una suscripci\u00f3n IPTV, \u00bfc\u00f3mo puedo pagar?"],
-    pt: ["Ol\u00e1, quero o plano {p}{x}, como posso pagar?", "Ol\u00e1, quero uma assinatura IPTV, como posso pagar?"],
-    tr: ["Merhaba, {p} paketini{x} istiyorum, nas\u0131l \u00f6deme yapabilirim?", "Merhaba, bir IPTV aboneli\u011fi istiyorum, nas\u0131l \u00f6deme yapabilirim?"],
-    fr: ["Bonjour, je veux le plan {p}{x}, comment je peux payer ?", "Bonjour, je veux un abonnement IPTV, comment je peux payer ?"],
-    en: ["Hi, I want the {p} plan{x}, how can I pay?", "Hi, I want an IPTV subscription, how can I pay?"],
+    de: ["Hallo, ich m\u00f6chte das Paket {p}{x}, wie kann ich bezahlen? (4k-iptv.online)", "Hallo, ich m\u00f6chte ein IPTV-Abo, wie kann ich bezahlen? (4k-iptv.online)"],
+    es: ["Hola, quiero el plan {p}{x}, \u00bfc\u00f3mo puedo pagar? (4k-iptv.online)", "Hola, quiero una suscripci\u00f3n IPTV, \u00bfc\u00f3mo puedo pagar? (4k-iptv.online)"],
+    pt: ["Ol\u00e1, quero o plano {p}{x}, como posso pagar? (4k-iptv.online)", "Ol\u00e1, quero uma assinatura IPTV, como posso pagar? (4k-iptv.online)"],
+    tr: ["Merhaba, {p} paketini{x} istiyorum, nas\u0131l \u00f6deme yapabilirim? (4k-iptv.online)", "Merhaba, bir IPTV aboneli\u011fi istiyorum, nas\u0131l \u00f6deme yapabilirim? (4k-iptv.online)"],
+    fr: ["Bonjour, je veux le plan {p}{x}, comment je peux payer ? (4k-iptv.online)", "Bonjour, je veux un abonnement IPTV, comment je peux payer ? (4k-iptv.online)"],
+    en: ["Hi, I want the {p} plan{x}, how can I pay? (4k-iptv.online)", "Hi, I want an IPTV subscription, how can I pay? (4k-iptv.online)"],
     nl: ["Hallo, ik wil het pakket {p}{x}, hoe kan ik betalen?", "Hallo, ik wil een IPTV-abonnement, hoe kan ik betalen?"]
   };
 
