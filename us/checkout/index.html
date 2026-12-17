@@ -1,443 +1,212 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checkout – 4K IPTV</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#050806">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#050806;--ink:#141210;--ink2:#1F1B18;--line:#E7E1D8;--line2:#D6CEC2;--muted:#55504A;--muted2:#8A8279;--red:#22E55A;--neon:#22E55A;--yel:#FFD600;--dk:#0C140F;--dkl:#1D2D22;--txt:#EAFFF0;--dm:#A9C2B0;--dm2:#86A08E;--serif:"Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:radial-gradient(600px 400px at 85% 0%,rgba(34,229,90,.12),transparent 70%),var(--bg);color:var(--txt);font:16px/1.55 var(--body);min-height:100vh}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-.top{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);border-bottom:1px solid var(--dkl)}
-.brand{font-weight:900;font-size:1.35rem;letter-spacing:-.02em;display:flex;align-items:center;gap:5px}.brand i{font-style:normal;background:var(--neon);color:#03140A;padding:2px 8px;border-radius:8px;font-size:1.15rem}
-.top small{color:var(--dm2);font-size:13px;display:flex;align-items:center;gap:6px}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1240px;margin:0 auto;gap:clamp(20px,4vw,56px);padding:32px clamp(18px,4vw,48px) 60px;align-items:start}
-.lft{position:relative;overflow:hidden;background:var(--dk);border:1px solid var(--dkl);color:#fff;border-radius:22px;padding:30px clamp(20px,3vw,36px) 34px;box-shadow:0 30px 60px -30px rgba(20,18,16,.55)}
-.wall{position:absolute;inset:-30px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;opacity:.10;transform:rotate(-8deg) scale(1.2);pointer-events:none}
-.wall img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px}
-.lft>*:not(.wall){position:relative}
-.yp{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--neon);margin-bottom:12px}
-.packs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.packs button{padding:9px 16px;border-radius:999px;border:1px solid #3A352F;background:rgba(255,255,255,.04);color:#D9D2C8;font-weight:700;font-size:14.5px;cursor:pointer;transition:all .2s}
-.packs button:hover{border-color:#6F675E;color:#fff}
-.packs button.on{background:var(--neon);border-color:var(--neon);color:#03140A}
-.pn h1{font:900 clamp(30px,4vw,44px)/1.1 var(--body);letter-spacing:-.03em;margin-bottom:6px}
-.du{color:#CFC8BE;margin-bottom:22px}.du b{color:var(--yel)}
-.cn{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #3A352F;border-radius:16px;background:rgba(255,255,255,.04);margin-bottom:22px}
-.cn div{flex:1}.cn b{display:block;font-size:15px}.cn small{color:#A39B90;font-size:13px}
-.cn button{width:38px;height:38px;border-radius:12px;border:1px solid #3A352F;background:#2A2521;color:#fff;font-size:20px;cursor:pointer}
-.cn button:disabled{opacity:.35;cursor:not-allowed}
-.cn em{font-style:normal;font-weight:800;font-size:19px;min-width:26px;text-align:center}
-.pr{display:flex;align-items:flex-start;gap:2px;font-weight:900;line-height:1}
-.pr .c{font-size:28px;margin-top:8px}.pr .a{font-size:68px;letter-spacing:-.02em}.pr .d{font-size:28px;margin-top:8px}
-.pm{color:#A39B90;margin:10px 0 24px;font-size:14.5px}.pm b{color:#fff}
-.ft{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14.5px;color:#D9D2C8}
-.ft li{display:flex;gap:8px;align-items:center}.ft svg{color:var(--neon);flex:0 0 16px}
-.frm{width:100%;max-width:520px}
-.bk{display:inline-flex;align-items:center;gap:6px;color:var(--dm);font-size:14.5px}.bk:hover{color:#fff}
-.steps{display:flex;gap:6px;list-style:none;margin:16px 0 18px;font-size:12.5px;font-weight:700;color:var(--dm2)}
-.steps li{flex:1;text-align:center;padding:8px 4px;border-radius:999px;border:1px solid var(--dkl);white-space:nowrap}
-.steps li.st-ok{color:var(--neon);border-color:rgba(34,229,90,.35);background:rgba(34,229,90,.06)}
-.steps li.st-on{color:#03140A;background:var(--neon);border-color:var(--neon)}
-.frm h2{font:900 clamp(26px,3.2vw,34px)/1.15 var(--body);letter-spacing:-.03em;margin-bottom:8px}
-.sub{color:var(--dm);font-size:15.5px;margin-bottom:20px}
-.msum{display:none}
-.offer{display:flex;gap:8px;align-items:center;margin:0 0 18px;padding:10px 14px;border-radius:12px;background:rgba(255,214,0,.07);border:1px solid rgba(255,214,0,.3);color:#E9E2B0;font-size:14px}.offer b{color:var(--yel)}
-.wcard{background:#fff;color:var(--ink);border:0;border-radius:20px;padding:24px 20px 18px;box-shadow:0 20px 50px -30px rgba(20,18,16,.35)}
-.wh{font:800 21px var(--body);margin-bottom:4px}.wp{font-size:14px;color:var(--muted2);margin-bottom:18px}
-.fld{margin-bottom:18px}
-label{display:block;font:600 14.5px var(--body);margin:0 0 8px}
-.in{width:100%;background:#F7F4EF;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;color:var(--ink);font:500 16px var(--body);outline:0;transition:border-color .2s,box-shadow .2s,background .2s}
-.in::placeholder{color:#A39B90}
-.in:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(20,18,16,.07);background:#fff}
-.ph{display:grid;grid-template-columns:130px 1fr;gap:10px}
-select.in{appearance:none;-webkit-appearance:none;font-weight:700;cursor:pointer;background-color:#F7F4EF;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23141210' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
-.err{display:none;color:#DC2626;font-size:13.5px;margin-top:7px}
-.okm{display:none;color:#16A34A;font-size:13px;margin-top:6px}
-.fld.bad .err{display:block}.fld.bad .in{border-color:#DC2626}
-.fld.good .okm{display:block}.fld.good .in{border-color:#16A34A}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.wt{display:flex;justify-content:space-between;align-items:center;border-top:1.5px dashed var(--line2);padding-top:16px;margin:6px 0 16px;font-size:15.5px}.wt b{font:900 24px var(--body)}
-.go{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:18px 20px;background:#141210;color:var(--neon);font:800 16.5px var(--body);cursor:pointer;transition:background .2s}
-.go:hover{background:#000}.go:disabled{opacity:.6;cursor:wait}
-.gerr{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;font-size:14px}.gerr a{text-decoration:underline}
-.sec{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted2);font-size:12.5px;margin-top:12px;text-align:center}
-.pay{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:var(--dk);border:1px solid var(--dkl);color:var(--dm);font-size:13.5px;text-align:center}.pay b{color:#fff}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.trust div{padding:10px 6px;border:1px solid var(--dkl);background:var(--dk);border-radius:12px;text-align:center;font-size:12.5px;color:var(--dm);line-height:1.35}.trust b{display:block;font-size:17px;margin-bottom:2px}
-.rate{margin-top:12px;text-align:center;font-size:13.5px;color:var(--dm)}.rate b{color:var(--yel)}
-.wad{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:13px;border-radius:14px;border:1px solid rgba(37,211,102,.45);background:transparent;color:#25D366;font-weight:700;font-size:15px}.wad:hover{background:rgba(37,211,102,.08)}
-.pnote{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--dm2);text-align:center}
-.ok{display:none;text-align:center;padding:40px 0}
-.done .ok{display:block}.done form{display:none}
-.ok .ic{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;background:rgba(34,229,90,.1);color:var(--neon);border:1px solid rgba(34,229,90,.4)}
-.ok h2{margin-bottom:10px}.ok .id{display:inline-block;margin-bottom:16px;padding:6px 12px;border-radius:10px;background:var(--dk);border:1px solid var(--dkl);font-weight:800;color:var(--neon)}
-.ok p{color:var(--dm);margin-bottom:22px}.ok p b{color:#fff}
-.ok .wa{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;background:#25D366;color:#fff;font-weight:800}
-@media(max-width:900px){.wrap{grid-template-columns:1fr}.rgt{order:-1}.frm{max-width:none}.pr .a{font-size:56px}
- .msum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px;padding:11px 14px;border:1px solid var(--dkl);border-radius:12px;background:var(--dk);color:var(--dm);font-size:14px}.msum b{color:#fff}.msum i{font-style:normal;margin-left:auto;color:var(--neon);font-weight:700}}
-@media(max-width:520px){.ft{grid-template-columns:1fr}.ft li:nth-child(n+6){display:none}.ph{grid-template-columns:118px 1fr}.packs button{padding:8px 13px;font-size:13.5px}.steps{font-size:11px;gap:5px}.steps li{padding:8px 2px}.top small{display:none}}
-
-/* T1 cinema ticket */
-.wcard{position:relative;border-radius:18px;filter:drop-shadow(0 22px 36px rgba(0,0,0,.45));box-shadow:none}
-.tk-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
-.tk-admit{flex:none;font:800 11px var(--body);letter-spacing:.08em;background:#22E55A;color:#03140A;padding:5px 9px;border-radius:7px;transform:rotate(3deg);margin-top:2px}
-.wcard label{text-transform:uppercase;letter-spacing:.07em;font-size:12px;color:#8a8f99}
-.tk-perf{position:relative;height:24px;margin:4px -20px 10px;background-image:linear-gradient(90deg,#d6d9de 50%,transparent 0);background-size:12px 2px;background-repeat:repeat-x;background-position:22px 50%}
-.tk-perf:before,.tk-perf:after{content:"";position:absolute;top:0;width:24px;height:24px;border-radius:50%;background:var(--bg)}
-.tk-perf:before{left:-12px}.tk-perf:after{right:-12px}
-.wt.tk-stub{border-top:0;padding-top:0;margin:0 0 14px;align-items:flex-end}
-.tk-stub small{display:block;font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#8a8f99;margin-bottom:3px}
-.tk-stub span{font-weight:700;font-size:15.5px;color:#111}
-.tk-tot{text-align:right}.tk-tot b{font:900 28px var(--body);letter-spacing:-.02em;color:#111}
-@media(max-width:520px){.tk-tot b{font-size:24px}}
-
-/* R1 trust strip */
-.trust.tr1{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.03);overflow:hidden}
-.trust.tr1>div{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 8px;border:0;border-radius:0;background:none;text-align:left;color:inherit}
-.trust.tr1>div+div{border-left:1px solid rgba(255,255,255,.09)}
-.trust.tr1 svg{color:#22E55A;flex:none}
-.trust.tr1 p{margin:0;line-height:1.25}
-.trust.tr1 b{display:block;font-size:14.5px;font-weight:800;color:#fff;margin:0}
-.trust.tr1 span{font-size:11.5px;color:#9aa0ab}
-.rate{display:flex;justify-content:center;margin-top:14px}
-.rate .rp{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);font-size:13px;color:#9aa0ab}
-.rate .rs{color:#FFC83D;letter-spacing:2px}.rate .rp b{color:#fff}
-@media(max-width:520px){.trust.tr1>div{flex-direction:column;gap:4px;text-align:center;padding:12px 4px}.rate .rp{flex-wrap:wrap;justify-content:center}}
-
-/* W1 WhatsApp card */
-.wad.w1{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:10px 14px 10px 10px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);color:#fff;text-align:left;text-decoration:none}
-.wad.w1:hover{border-color:rgba(37,211,102,.5);background:rgba(37,211,102,.05)}
-.w1 .wi{width:42px;height:42px;border-radius:11px;background:#25D366;display:grid;place-items:center;flex:none}
-.w1 .wtx{flex:1;line-height:1.3;min-width:0}.w1 .wtx b{display:block;font-size:14.5px;font-weight:700;color:#fff}.w1 .wtx small{font-size:12px;color:#9aa0ab;font-weight:500}
-.w1 .war{color:#25D366;flex:none;display:flex;transition:transform .2s}.wad.w1:hover .war{transform:translateX(3px)}
-
-/* S1 steps */
-.steps.s1{position:relative;display:flex;justify-content:space-between;list-style:none;margin:18px 0 22px;padding:0;gap:0;font-size:12.5px}
-.steps.s1::before{content:"";position:absolute;left:16.66%;right:16.66%;top:17px;height:3px;border-radius:3px;background:rgba(255,255,255,.1)}
-.steps.s1::after{content:"";position:absolute;left:16.66%;width:33.34%;top:17px;height:3px;border-radius:3px;background:linear-gradient(90deg,#22c55e,#22E55A)}
-.steps.s1 li{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:0;border:0;border-radius:0;background:none;white-space:normal;font-weight:600;color:#6b7280;line-height:1.25}
-.steps.s1 li i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:#12151c;border:2px solid rgba(255,255,255,.14);color:#6b7280}
-.steps.s1 li.s-done{color:#22c55e;font-weight:700}.steps.s1 li.s-done i{background:#22c55e;border-color:#22c55e;color:#06210f}
-.steps.s1 li.s-cur{color:#fff;font-weight:800}.steps.s1 li.s-cur i{background:linear-gradient(135deg,#22E55A,#16A34A);border:0;color:#03140A;box-shadow:0 0 0 5px rgba(34,229,90,.2)}
-@media(max-width:520px){.steps.s1{font-size:11.5px}}
-
-/* P5 spotlight glass */
-.p5card{position:relative;border-radius:20px;padding:2px;overflow:hidden;margin:6px 0 22px;isolation:isolate;z-index:1}
-.p5card::before{content:"";position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from 0deg,#22E55A,#16A34A,transparent 40%,transparent 60%,#22E55A);animation:p5spin 6s linear infinite}
-@keyframes p5spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.p5card::before{animation:none}}
-.p5in{position:relative;border-radius:18px;background:rgba(14,16,22,.97);padding:18px 18px 20px;color:#fff}
-.p5in .packs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0b0d12;border-radius:12px;padding:4px;margin:0 0 14px;flex-wrap:nowrap}
-.p5in .packs button{border:0;border-radius:9px;background:transparent;color:#7c8290;padding:9px 2px;font-size:13px;font-weight:700;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p5in .packs button:hover{color:#fff;background:rgba(255,255,255,.04)}
-.p5in .packs button.on{background:linear-gradient(135deg,#22E55A,#16A34A);color:#03140A;box-shadow:0 0 18px rgba(34,229,90,.35)}
-.p5in .pn{display:none}.p5in .cn{display:none}
-.p5in .du{margin:0 0 10px;font-size:13.5px;color:#c3c7cf}
-.p5r{display:flex;align-items:center;gap:10px;margin-bottom:2px}.p5r s{color:#7c8290;font-size:15px}.p5r em{font-style:normal;font-size:11.5px;font-weight:800;color:#06210f;background:#22c55e;padding:3px 8px;border-radius:6px}
-.p5in .pr .a{font-size:56px}.p5in .pr .d{color:#22E55A}
-.p5in .pm{margin:8px 0 0}
-.p5c{margin-top:16px}.p5c small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7c8290;margin-bottom:8px}
-#p5b{display:flex;flex-wrap:wrap;gap:8px}#p5b button{width:40px;height:40px;border-radius:12px;border:0;background:#161922;color:#9aa0ab;font:800 15px var(--body,inherit);cursor:pointer;transition:transform .15s}#p5b button:hover{transform:translateY(-2px)}
-#p5b button.on{background:linear-gradient(135deg,#22E55A,#16A34A);color:#03140A}
-@media(max-width:520px){.p5in .packs button{font-size:12px}.p5in .pr .a{font-size:46px}#p5b button{width:36px;height:36px}}
-</style>
-</head>
-<body>
-<header class="top"><a class="brand" href="/us/"><img src="/assets/img/logo.svg?v=2" width="46" height="38" alt="4K IPTV">IPTV</a><small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure order · Delivery via WhatsApp</small></header>
-<div class="wrap">
-  <aside class="lft" aria-label="Your plan">
-    <div class="wall" id="wall" aria-hidden="true"></div>
-    <div><span class="yp">Your plan</span></div>
-    <div class="p5card"><div class="p5in"><div class="packs" id="packs" role="radiogroup" aria-label="Your plan"></div>
-    <div class="pn"><h1 id="pname">Gold</h1></div>
-    <div class="du" id="pdur"></div>
-    <div class="cn"><div><b>Simultaneous connections</b><small>Each extra connection: -15%</small></div><button type="button" id="mi" aria-label="−">−</button><em id="cnt">1</em><button type="button" id="pl" aria-label="+">+</button></div>
-    <div class="p5r" id="p5r" style="display:none"><s id="p5o"></s><em id="p5d"></em></div><div class="pr"><span class="c">$</span><span class="a" id="pa">49</span><span class="d" id="pd">.99</span></div>
-    <div class="pm">≈ <b id="pmo">$2.78</b> per month · one-time payment, no contract</div><div class="p5c"><small id="p5l"></small><div id="p5b"></div></div></div></div>
-    <ul class="ft" id="feats"></ul>
-  </aside>
-
-  <main class="rgt">
-    <div class="frm" id="box">
-      <a class="bk" href="/us/#pricing">‹ Back to plans</a>
-      <form id="f" novalidate>
-        <ol class="steps s1"><li class="s-done"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Plan</span></li><li class="s-cur"><i>2</i><span>Your details</span></li><li><i>3</i><span>WhatsApp</span></li></ol>
-        <h2>Complete your order</h2>
-        <p class="sub">Enter your email and WhatsApp number – we send your IPTV access within minutes.</p>
-        <a class="msum" href="#packs">Plan: <b id="msp">Gold</b> · <span id="msc"></span> · <b id="mst"></b><i>change ↓</i></a>
-        <div class="offer" id="offer"></div>
-        <div class="wcard">
-          <div class="tk-h"><div><div class="wh">🎟️ Your IPTV ticket</div><p class="wp">Your details · This is where we send your IPTV access.</p></div><span class="tk-admit">ADMIT 1</span></div>
-          <div class="fld" id="fe"><label for="em">Email</label><input class="in" id="em" type="email" autocomplete="email" placeholder="you@example.com" required><div class="err">Please enter a valid email.</div><div class="okm">✓ Email looks good</div></div>
-          <div class="fld" id="fp"><label for="tel">Phone / WhatsApp</label><div class="ph"><select class="in" id="cc" aria-label="+"></select><input class="in" id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="201 555 0123" required></div><div class="err">Please enter your WhatsApp number.</div><div class="okm">✓ Number looks good</div></div>
-          <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="tk-perf" aria-hidden="true"></div><div class="wt tk-stub"><div><small>Plan</small><span id="wtp"></span></div><div class="tk-tot"><small>Total</small><b id="wtt"></b></div></div>
-          <button class="go" id="go" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="gol">Complete order →</span></button>
-          <div class="gerr" id="gerr"></div>
-          <div class="sec"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure order · Delivery via WhatsApp</div>
-        </div>
-        <div class="pay">💳 Pay after ordering via WhatsApp – by <b>card</b>, <b>Apple Pay</b>, <b>Google Pay</b> or <b>bank transfer</b></div>
-        <div class="trust tr1"><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><p><b>5 min</b><span>activation</span></p></div><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/></svg><p><b>24/7</b><span>support</span></p></div><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><p><b>99.9%</b><span>uptime</span></p></div></div>
-        <div class="rate"><span class="rp"><span class="rs">★★★★★</span><b>4.9/5</b><span class="rc">· 2,384 reviews</span></span></div>
-        <a class="wad w1" id="wad" href="https://wa.me/447412820613" target="_blank" rel="noopener"><span class="wi"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></span><span class="wtx"><b>I prefer to order on WhatsApp</b><small>Reply in under 5 minutes · 24/7</small></span><span class="war"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <p class="pnote">Your details are only used to process your order and may be saved for that purpose before you submit the form.</p>
-      </form>
-      <div class="ok" id="ok" role="status" aria-live="polite">
-        <div class="ic">✓</div>
-        <h2>Thank you for your order!</h2>
-        <div class="id" id="oid">#K4</div>
-        <p id="otx"></p>
-        <a class="wa" id="owa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Chat on WhatsApp</a>
-      </div>
-    </div>
-  </main>
-</div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow"><title>Order on WhatsApp</title>
+<meta http-equiv="refresh" content="3;url=https://wa.me/447412820613?text=Hi%2C%20I%20want%20an%20IPTV%20subscription%2C%20how%20can%20I%20pay%3F">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e5e7eb;text-align:center}a{display:inline-block;margin-top:16px;padding:14px 26px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;text-decoration:none}</style>
+</head><body><main><p>Taking you to WhatsApp …</p><a id="wa-go" href="https://wa.me/447412820613?text=Hi%2C%20I%20want%20an%20IPTV%20subscription%2C%20how%20can%20I%20pay%3F" rel="noopener">Open WhatsApp</a></main>
+<!-- 2026-12-17 owner: no checkout any more, orders go through WhatsApp only (old page kept as index.html.bak-waonly-2026-12-17 / git history) -->
 <script>
-(function(){
-  var C={"lang": "en", "api": "https://m3u-iptv.store/k4-api/", "plans": {"Bronze": {"key": "Bronze", "p": 39.99, "d": "12 months", "b": "", "m": 12, "adult": false}, "Gold": {"key": "Gold", "p": 49.99, "d": "15 months", "b": "+3 months free", "m": 18, "adult": false}, "Platinum": {"key": "Platinum", "p": 59.99, "d": "15 months", "b": "+3 months free", "m": 18, "adult": true}, "Exclusive": {"key": "Exclusive", "p": 84.99, "d": "24 months", "b": "", "m": 24, "adult": true}}, "alias": {"bronze": "Bronze", "exclusivo": "Exclusive", "exclusif": "Exclusive", "exclusive": "Exclusive", "plano bronze": "Bronze", "gold": "Gold", "plano gold": "Gold", "platinum": "Platinum", "plano platinum": "Platinum", "plano exclusive": "Exclusive"}, "feats": ["20,000+ TV channels", "120,000+ movies & series", "4K, FHD, HD quality", "Works on every device", "TV guide (EPG) included", "100% stable servers", "24/7 support", "Instant delivery"], "adult": "Adult channels 18+", "conn1": "connection", "connN": "connections", "offerB": "Offer: <b>{b}</b> already included", "offerBig": "Longest plan: <b>24 months</b> of 4K IPTV with adult channels included", "offerBr": "Tip: <b>Gold</b> = 18 months for just $10 more", "save": " · you save <b>{s}</b>", "sending": "Sending…", "go": "Complete order →", "waOrder": "Hi, I'd like the {p} plan ({c}) – {t}.", "waDone": "Hi, I just ordered #{id}: {p} plan, {c} – {t}.", "errRate": "Too many attempts – please wait a few minutes.", "errGen": "Something went wrong.", "errWa": "You can also message us on <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>.", "pop": ["US", "CA", "GB", "IE", "AU", "NZ", "DE", "FR", "ES", "IT", "NL", "BR", "MX", "IN"], "dflt": "US", "codes": "AC247 AD376 AE971 AF93 AG1 AI1 AL355 AM374 AO244 AR54 AS1 AT43 AU61 AW297 AX358 AZ994 BA387 BB1 BD880 BE32 BF226 BG359 BH973 BI257 BJ229 BL590 BM1 BN673 BO591 BQ599 BR55 BS1 BT975 BW267 BY375 BZ501 CA1 CC61 CD243 CF236 CG242 CH41 CI225 CK682 CL56 CM237 CN86 CO57 CR506 CU53 CV238 CW599 CX61 CY357 CZ420 DE49 DJ253 DK45 DM1 DO1 DZ213 EC593 EE372 EG20 EH212 ER291 ES34 ET251 FI358 FJ679 FK500 FM691 FO298 FR33 GA241 GB44 GD1 GE995 GF594 GG44 GH233 GI350 GL299 GM220 GN224 GP590 GQ240 GR30 GT502 GU1 GW245 GY592 HK852 HN504 HR385 HT509 HU36 ID62 IE353 IL972 IM44 IN91 IO246 IQ964 IR98 IS354 IT39 JE44 JM1 JO962 JP81 KE254 KG996 KH855 KI686 KM269 KN1 KP850 KR82 KW965 KY1 KZ7 LA856 LB961 LC1 LI423 LK94 LR231 LS266 LT370 LU352 LV371 LY218 MA212 MC377 MD373 ME382 MF590 MG261 MH692 MK389 ML223 MM95 MN976 MO853 MP1 MQ596 MR222 MS1 MT356 MU230 MV960 MW265 MX52 MY60 MZ258 NA264 NC687 NE227 NF672 NG234 NI505 NL31 NO47 NP977 NR674 NU683 NZ64 OM968 PA507 PE51 PF689 PG675 PH63 PK92 PL48 PM508 PR1 PS970 PT351 PW680 PY595 QA974 RE262 RO40 RS381 RU7 RW250 SA966 SB677 SC248 SD249 SE46 SG65 SH290 SI386 SJ47 SK421 SL232 SM378 SN221 SO252 SR597 SS211 ST239 SV503 SX1 SY963 SZ268 TA290 TC1 TD235 TG228 TH66 TJ992 TK690 TL670 TM993 TN216 TO676 TR90 TT1 TV688 TW886 TZ255 UA380 UG256 US1 UY598 UZ998 VA39 VC1 VE58 VG1 VI1 VN84 VU678 WF681 WS685 XK383 YE967 YT262 ZA27 ZM260 ZW263", "gold": "Gold"};
-  var NUM='447412820613',MAX=5;
-  var POSTERS=['/cetKHC0wHV7xtwJmC1azDqB7jH8.jpg','/ipDrSOeDbJIUSf4XwpyV8BxzTQq.jpg','/lT39E4l7DnCzw5ctrciDxq903qc.jpg','/oKgMCvf2EOIlOYOCHv0KJQXSZT4.jpg','/t8S6AEzYgtGWLLm3AoM1p1GGkSG.jpg','/1ob7dZ1rvAgHOpVJGjJ2voibOp.jpg','/5RzUMLAYw2xHsd98UKcMC9s0ZQ.jpg','/w7c49Qgp3TAUC4hlo0mtgRpLOGG.jpg','/shb3OmIQACcqhRvIcXuba26cP0l.jpg','/xRieId2D3sqKeyhfwO7iJzjbojb.jpg'];
-  var CHK='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function $(id){return document.getElementById(id)}
-  function usd(v){return '$'+v.toFixed(2)}
-  function fmt(s,o){return s.replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
-  $('wall').innerHTML=POSTERS.concat(POSTERS,POSTERS).slice(0,30).map(function(p){return '<img src="https://image.tmdb.org/t/p/w185'+p+'" alt="" loading="lazy" decoding="async">'}).join('');
-  var NAMES=Object.keys(C.plans);
-  var q=new URLSearchParams(location.search);
-  var pack=C.alias[String(q.get('plan')||q.get('pack')||'').toLowerCase().trim()]||C.gold;
-  var n=Math.max(1,Math.min(MAX,parseInt(q.get('n')||'1',10)||1));
-  $('packs').innerHTML=NAMES.map(function(k){return '<button type="button" role="radio" data-k="'+k+'">'+k+'</button>'}).join('');
-  [].forEach.call($('packs').querySelectorAll('button'),function(b){b.onclick=function(){pack=b.dataset.k;render()}});
-  $('mi').onclick=function(){if(n>1){n--;render()}};
-  $('pl').onclick=function(){if(n<MAX){n++;render()}};
-  function total(){return Math.round(C.plans[pack].p*(1+(n-1)*0.85)*100)/100}
-  function cw(k){return k+' '+(k>1?C.connN:C.conn1)}
-  function render(){
-    var P=C.plans[pack],t=total(),s=t.toFixed(2).split('.');
-    [].forEach.call($('packs').querySelectorAll('button'),function(b){var on=b.dataset.k===pack;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
-    $('pname').textContent=pack;
-    $('pdur').innerHTML=P.d+(P.b?' · <b>'+P.b+'</b>':'');
-    $('cnt').textContent=n;$('mi').disabled=n<=1;$('pl').disabled=n>=MAX;
-    $('pa').textContent=s[0];$('pd').textContent='.'+s[1];
-    $('pmo').textContent=usd(t/P.m);
-    $('msp').textContent=pack;$('msc').textContent=cw(n);$('mst').textContent=usd(t);
-    $('wtp').textContent=pack+' · '+cw(n);$('wtt').textContent=usd(t);
-    var off=P.b?fmt(C.offerB,{b:P.b}):(P.key==='Exclusive'?C.offerBig:C.offerBr);
-    $('offer').innerHTML='🔥 <span>'+off+(n>1?fmt(C.save,{s:usd(P.p*n-t)}):'')+'</span>';
-    $('wad').href='https://wa.me/'+NUM+'?text='+encodeURIComponent(fmt(C.waOrder,{p:pack,c:cw(n),t:usd(t)}));
-    var f=C.feats.slice();if(P.adult)f.splice(3,0,C.adult);
-    $('feats').innerHTML=f.map(function(x){return '<li>'+CHK+x+'</li>'}).join('');
-    try{history.replaceState(null,'','?plan='+encodeURIComponent(pack)+'&n='+n)}catch(e){}
-  }
-  render();
-
-  var RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function digits(){return $('tel').value.replace(/\D/g,'').replace(/^0+/,'')}
-  function bad(id,on){$(id).classList.toggle('bad',on)}
-  var ordered=false;
-  function post(path,obj,keep){return fetch(C.api+path,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(obj),keepalive:!!keep})}
-  $('f').addEventListener('submit',function(e){
-    e.preventDefault();
-    var em=$('em').value.trim(),tel=digits(),cc=$('cc').value;
-    var okE=RE.test(em),okP=tel.length>=6&&(cc+tel).length<=15;
-    bad('fe',!okE);bad('fp',!okP);if(!okE||!okP)return;
-    ordered=true;$('go').disabled=true;$('gol').textContent=C.sending;$('gerr').style.display='none';
-    post('send.php',{lang:C.lang,pack:C.plans[pack].key,conn:n,email:em,cc:cc,phone:tel,website:$('website').value})
-      .then(function(r){return r.json().catch(function(){return {ok:false}})})
-      .then(function(r){
-        if(!r.ok)throw new Error(r.error||'x');
-        var t=usd(total());
-        $('oid').textContent='#'+r.id;
-        $('otx').innerHTML='Plan <b>'+pack+'</b> · '+cw(n)+' · <b>'+t+'</b><br>We will contact you within minutes on WhatsApp at <b>+'+cc+' '+tel+'</b> for payment and your access.';
-        $('owa').href='https://wa.me/'+NUM+'?text='+encodeURIComponent(fmt(C.waDone,{id:r.id,p:pack,c:cw(n),t:t}));
-        $('box').classList.add('done');try{window.__trk&&__trk('order',{pl:pack,k:n,a:total(),cu:'USD'})}catch(x){}window.scrollTo(0,0);
-        try{window.gtag&&gtag('event','purchase_lead',{value:total(),currency:'USD'})}catch(x){}
-      })
-      .catch(function(err){
-        ordered=false;$('go').disabled=false;$('gol').textContent=C.go;
-        var g=$('gerr');g.style.display='block';
-        g.innerHTML=(String(err.message)==='rate'?C.errRate:C.errGen)+' '+fmt(C.errWa,{u:'https://wa.me/'+NUM+'?text='+encodeURIComponent(fmt(C.waOrder,{p:pack,c:cw(n),t:usd(total())}))});
-      });
-  });
-
-  function chk(){
-    var okE=RE.test($('em').value.trim()),tel=digits(),okP=tel.length>=6&&($('cc').value+tel).length<=15;
-    $('fe').classList.toggle('good',okE);if(okE)$('fe').classList.remove('bad');
-    $('fp').classList.toggle('good',okP);if(okP)$('fp').classList.remove('bad');
-  }
-  ['em','tel','cc'].forEach(function(id){$(id).addEventListener('input',chk);$(id).addEventListener('change',chk)});
-  $('em').addEventListener('blur',function(){var v=$('em').value.trim();if(v&&!RE.test(v))$('fe').classList.add('bad')});
-  $('tel').addEventListener('blur',function(){var v=digits();if(v&&v.length<6)$('fp').classList.add('bad')});
-
-  /* all countries + auto-select the visitor's country */
-  var CC={},ccTouched=false;
-  C.codes.split(' ').forEach(function(x){CC[x.slice(0,2)]=x.slice(2)});
-  (function(){
-    function o(k){return '<option value="'+CC[k]+'" data-iso="'+k+'">'+k+' +'+CC[k]+'</option>'}
-    $('cc').innerHTML='<optgroup label="★">'+C.pop.map(o).join('')+'</optgroup><optgroup label="A–Z">'+Object.keys(CC).sort().map(o).join('')+'</optgroup>';
-  })();
-  function setIso(k){k=String(k||'').toUpperCase();if(ccTouched||!CC[k])return false;var op=$('cc').querySelector('option[data-iso="'+k+'"]');if(op){op.selected=true;chk();}return true}
-  setIso(C.dflt);
-  $('cc').addEventListener('change',function(){ccTouched=true});
-  try{
-    var TZ={'America/Sao_Paulo':'BR','America/Fortaleza':'BR','America/Recife':'BR','America/Bahia':'BR','America/Manaus':'BR','America/Belem':'BR','America/Cuiaba':'BR','America/Campo_Grande':'BR','America/Porto_Velho':'BR','America/Boa_Vista':'BR','America/Rio_Branco':'BR','America/Maceio':'BR','America/Araguaina':'BR','Europe/Lisbon':'PT','Atlantic/Azores':'PT','Atlantic/Madeira':'PT','Africa/Luanda':'AO','Africa/Maputo':'MZ','Europe/Paris':'FR','Europe/Brussels':'BE','Europe/Zurich':'CH','Europe/Luxembourg':'LU','Africa/Casablanca':'MA','Africa/Algiers':'DZ','Africa/Tunis':'TN','Africa/Dakar':'SN','Africa/Abidjan':'CI','Europe/London':'GB','Europe/Dublin':'IE','Europe/Berlin':'DE','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL','Australia/Sydney':'AU','Australia/Melbourne':'AU','Pacific/Auckland':'NZ','America/Mexico_City':'MX','America/Argentina/Buenos_Aires':'AR','Asia/Kolkata':'IN'};
-    var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
-    var lr=((navigator.language||'').split('-')[1]||'');
-    if(!setIso(TZ[tz])){if(/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns)/.test(tz))setIso('CA');else if(/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit)|Pacific\/Honolulu)/.test(tz))setIso('US');else setIso(lr);}
-  }catch(e){}
-  try{fetch(C.api+'geo.php',{cache:'no-store'}).then(function(r){return r.json()}).then(function(g){if(g&&g.c)setIso(g.c)}).catch(function(){})}catch(e){}
-
-  /* abandoned checkout: report once per visitor if they leave with an email or phone filled in */
-  var started=Date.now(),abSent=false;
-  try{abSent=localStorage.getItem('k4_ab')==='1'}catch(e){}
-  $('wad').addEventListener('click',function(){ordered=true});
-  function abData(){
-    var em=$('em').value.trim(),tel=digits(),okE=RE.test(em),okP=tel.length>=6;
-    if(!okE&&!okP)return null;
-    return {lang:C.lang,pack:C.plans[pack].key,conn:n,email:okE?em:'',cc:$('cc').value,phone:okP?tel:'',started:started,website:$('website').value};
-  }
-  function abSend(){
-    if(abSent||ordered)return;var d=abData();if(!d)return;
-    abSent=true;try{window.__trk&&__trk('abandon',{pl:pack,k:n})}catch(x){}try{localStorage.setItem('k4_ab','1')}catch(e){}
-    var b=JSON.stringify(d);
-    try{if(navigator.sendBeacon&&navigator.sendBeacon(C.api+'abandon.php',new Blob([b],{type:'text/plain'})))return}catch(e){}
-    try{post('abandon.php',d,true)}catch(e){}
-  }
-  window.addEventListener('pagehide',abSend);
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')abSend()});
-})();
-</script>
-<script>/* P5 connections + savings */(function(){var $=function(i){return document.getElementById(i)};var cnt=$("cnt"),mi=$("mi"),pl=$("pl"),W=$("p5b");if(!cnt||!pl||!W)return;var F=0.85;var lb=document.querySelector(".cn b");$("p5l").textContent=lb?lb.textContent:"";var st=+cnt.textContent||1,mx=st,g=0;while(!pl.disabled&&g++<12){pl.click();mx=+cnt.textContent}g=0;while(+cnt.textContent>st&&!mi.disabled&&g++<24)mi.click();for(var k=1;k<=mx;k++){var b=document.createElement("button");b.type="button";b.textContent=k;b.setAttribute("data-k",k);b.onclick=function(){var t=+this.getAttribute("data-k"),q=0;while(+cnt.textContent<t&&!pl.disabled&&q++<12)pl.click();while(+cnt.textContent>t&&!mi.disabled&&q++<24)mi.click()};W.appendChild(b)}var cs=document.querySelector(".pr .c"),cur=cs?cs.textContent.trim():"",pre=cs&&cs.compareDocumentPosition($("pa"))&4,sep=($("pd").textContent.trim()[0]===",")?",":".";function fm(v){var s=v.toFixed(2).replace(".",sep);return pre?cur+s:s+" "+cur}function val(){return parseFloat($("pa").textContent.replace(/[^0-9]/g,"")+"."+$("pd").textContent.replace(/[^0-9]/g,""))}function up(){var n=+cnt.textContent||1;[].forEach.call(W.children,function(b){b.classList.toggle("on",+b.getAttribute("data-k")===n)});var r=$("p5r");if(n>1){var t=val(),full=t/(1+F*(n-1))*n;$("p5o").textContent=fm(full);$("p5d").textContent="−"+Math.round((1-t/full)*100)+" %";r.style.display=""}else r.style.display="none"}var o={childList:true,characterData:true,subtree:true};new MutationObserver(up).observe(cnt,o);new MutationObserver(up).observe($("pa"),o);up()})();</script><script>(function(){if(window.__trkOn)return;var s=document.createElement('script');s.src='https://m3u-iptv.store/stats-api/t.js?d='+new Date().toISOString().slice(0,10).replace(/-/g,'');s.async=true;(document.head||document.documentElement).appendChild(s)})();</script>
-<script id="sp-wa-lang">
-/* sp-wa-lang: WhatsApp message in the visitor's language (country from the time zone, then the device language). */
+/* wa-only (2026-12-17, owner: no checkout any more) \u2014 every plan / buy / order button opens WhatsApp in a new tab with
+   "I want plan X (price), how can I pay?" in the page language. General WhatsApp contact links stay as they are.
+   Nothing is sent anywhere else (no e-mail, no notification). */
 (function () {
-  if (window.__spWaLang) return; window.__spWaLang = 1;
-  var TZ = {
-    "Europe/Berlin": ["de"], "Europe/Vienna": ["de"], "Europe/Zurich": ["de", "fr", "it"], "Europe/Busingen": ["de"],
-    "Europe/Paris": ["fr"], "Europe/Monaco": ["fr"], "Europe/Brussels": ["fr", "nl"], "Europe/Luxembourg": ["fr", "de"],
-    "Europe/Amsterdam": ["nl"], "Europe/Madrid": ["es"], "Atlantic/Canary": ["es"], "Africa/Ceuta": ["es"],
-    "Europe/Rome": ["it"], "Europe/Lisbon": ["pt"], "Atlantic/Madeira": ["pt"], "Atlantic/Azores": ["pt"],
-    "Europe/Istanbul": ["tr"], "Asia/Istanbul": ["tr"], "Europe/Warsaw": ["pl"],
-    "Europe/London": ["en"], "Europe/Dublin": ["en"], "Australia/Sydney": ["en"], "Australia/Melbourne": ["en"],
-    "Africa/Casablanca": ["fr", "ar"], "Africa/Algiers": ["fr", "ar"], "Africa/Tunis": ["fr", "ar"],
-    "America/Montreal": ["fr", "en"], "America/Toronto": ["en", "fr"], "America/Sao_Paulo": ["pt"],
-    "America/Mexico_City": ["es"], "America/Bogota": ["es"], "America/Argentina/Buenos_Aires": ["es"],
-    "America/Lima": ["es"], "America/Santiago": ["es"], "America/Caracas": ["es"],
-    "Asia/Dubai": ["ar", "en"], "Asia/Riyadh": ["ar", "en"], "Asia/Qatar": ["ar", "en"], "Asia/Kuwait": ["ar", "en"],
-    "Africa/Cairo": ["ar", "en"]
+  "use strict";
+  if (window.__waOnly) return; window.__waOnly = 1;
+  var CFG = {"lang": "en", "langByPath": {"/us/": "en", "/fr/": "fr"}, "prices": {"p": {"Bronze": 39.99, "Gold": 49.99, "Platinum": 59.99, "Exclusive": 84.99}, "m": 0.9}, "pricesByPath": {"/us/": {"p": {"Bronze": 39.99, "Gold": 49.99, "Platinum": 59.99, "Exclusive": 84.99}, "m": 0.85, "rule": "plain", "fmt": "us"}}, "noCardPrice": 1, "connFromHref": 1, "redirect": 1, "num": "447412820613"};
+  var NUM = String(CFG.num || "");
+  var CK = CFG.ck ? new RegExp(CFG.ck, "i") : /(^|\/)(checkout|bestellung|bestellen|pedido|commande|order)(\/|\?|#|$|\/?index\.html)/i;
+  var PRICE = /([\u20ac\u00a3$]\s?\d+([.,]\d{1,2})?|\d+([.,]\d{1,2})?\s?(\u20ac|\u00a3|\$|eur|usd|gbp|tl|\u20ba|r\$))/i;
+  var FULLP = /^(?:US\$|R\$|[\u20ac\u00a3$])?\s?\d{1,4}(?:[.,]\d{1,2})?\s?(?:\u20ac|\u00a3|\$|EUR|USD|TL|\u20ba)?$/i;
+  var BUY = /(buy|\border|commander|acheter|choisir|je choisis|s'abonner|abonner|souscrire|kaufen|bestellen|jetzt|w(\u00e4|a)hlen|subscribe|get (it|started|now)|choose|select plan|start now|comprar|assinar|contratar|pedir|ordina|acquista|scegli|abbonati|bestel|kies|kopen|sat\u0131n|satin al|abone|se\u00e7|sipari\u015f|siparis|commencer|loslegen|come\u00e7ar|comenzar|empezar|elegir|escolher)/i;
+  var KEYS = [["Exclusive", /excl|exklusiv|\u00f6zel|ozel/i], ["Platinum", /plat/i], ["Gold", /gold|ouro|\boro\b|alt[\u0131i]n|\bor\b/i], ["Bronze", /bron/i]];
+  var NAMES = {
+    de: { Bronze: "Bronze", Gold: "Gold", Platinum: "Platin", Exclusive: "Exklusiv" },
+    es: { Bronze: "Bronce", Gold: "Oro", Platinum: "Platino", Exclusive: "Exclusivo" },
+    pt: { Bronze: "Bronze", Gold: "Ouro", Platinum: "Platina", Exclusive: "Exclusivo" },
+    tr: { Bronze: "Bronz", Gold: "Alt\u0131n", Platinum: "Platin", Exclusive: "\u00d6zel" },
+    fr: { Bronze: "Bronze", Gold: "Gold", Platinum: "Platinium", Exclusive: "Exclusif" },
+    en: { Bronze: "Bronze", Gold: "Gold", Platinum: "Platinum", Exclusive: "Exclusive" },
+    nl: { Bronze: "Bronze", Gold: "Gold", Platinum: "Platinum", Exclusive: "Exclusive" }
   };
-  var SUP = ["en", "fr", "de", "es", "it", "nl", "pt", "tr", "ar", "pl"];
-  function visitorLang() {
-    var nav = (navigator.languages || [navigator.language || "en"]).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
-    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-    var c = TZ[tz];
-    if (c) { for (var i = 0; i < nav.length; i++) if (c.indexOf(nav[i]) >= 0) return nav[i]; return c[0]; }
-    for (var j = 0; j < nav.length; j++) if (SUP.indexOf(nav[j]) >= 0) return nav[j];
-    return "en";
-  }
-  function msgLang(t) {
-    t = " " + t.toLowerCase() + " ";
-    if (/merhaba|istiyorum|paket(ini)?\b|bağlantı/.test(t)) return "tr";
-    if (/\b(ik wil|ik heb|goedendag|jullie|maanden|alstublieft)\b/.test(t)) return "nl";
-    if (/\b(hallo|ich|möchte|interessiere|verbindung|monate)\b/.test(t)) return "de";
-    if (/\b(bonjour|salut|je |j'ai|souhaite|abonnement|mois|écran)/.test(t)) return "fr";
-    if (/\b(hola|quiero|meses|información)\b/.test(t)) return "es";
-    if (/\b(ciao|buongiorno|vorrei|mesi)\b/.test(t)) return "it";
-    if (/\b(goedendag|ik wil|maanden)\b/.test(t)) return "nl";
-    if (/\b(olá|ola|gostaria|meses)\b/.test(t)) return "pt";
-    if (/\b(dzień dobry|chciałbym|miesięcy)\b/.test(t)) return "pl";
-    if (/[؀-ۿ]/.test(t)) return "ar";
-    return "en";
-  }
-  var L = {
-    en: { hi: "Hello!", q: "I have a question about your IPTV service ({s}).", help: "I need some help with my IPTV ({s}).",
-          order: "I would like to order {p} ({s}):", plan: "the {n} plan", any: "an IPTV subscription", m: "{x} months", m1: "1 month",
-          free: "+{x} free", c: "{x} connection(s)", next: "Please send me the next steps." },
-    fr: { hi: "Bonjour !", q: "J'ai une question sur votre service IPTV ({s}).", help: "J'ai besoin d'aide pour mon IPTV ({s}).",
-          order: "Je souhaite commander {p} ({s}) :", plan: "l'offre {n}", any: "un abonnement IPTV", m: "{x} mois", m1: "1 mois",
-          free: "+{x} offerts", c: "{x} connexion(s)", next: "Merci de m'indiquer les prochaines étapes." },
-    de: { hi: "Hallo!", q: "Ich habe eine Frage zu Ihrem IPTV-Angebot ({s}).", help: "Ich brauche Hilfe mit meinem IPTV ({s}).",
-          order: "Ich möchte {p} bestellen ({s}):", plan: "das {n}-Paket", any: "ein IPTV-Abo", m: "{x} Monate", m1: "1 Monat",
-          free: "+{x} gratis", c: "{x} Verbindung(en)", next: "Bitte senden Sie mir die nächsten Schritte." },
-    es: { hi: "¡Hola!", q: "Tengo una pregunta sobre su servicio IPTV ({s}).", help: "Necesito ayuda con mi IPTV ({s}).",
-          order: "Quiero contratar {p} ({s}):", plan: "el plan {n}", any: "una suscripción IPTV", m: "{x} meses", m1: "1 mes",
-          free: "+{x} gratis", c: "{x} conexión(es)", next: "Por favor, envíeme los siguientes pasos." },
-    it: { hi: "Ciao!", q: "Ho una domanda sul vostro servizio IPTV ({s}).", help: "Ho bisogno di aiuto con il mio IPTV ({s}).",
-          order: "Vorrei ordinare {p} ({s}):", plan: "il piano {n}", any: "un abbonamento IPTV", m: "{x} mesi", m1: "1 mese",
-          free: "+{x} gratis", c: "{x} connessione/i", next: "Per favore, inviatemi i prossimi passi." },
-    nl: { hi: "Hallo!", q: "Ik heb een vraag over jullie IPTV-dienst ({s}).", help: "Ik heb hulp nodig met mijn IPTV ({s}).",
-          order: "Ik wil {p} bestellen ({s}):", plan: "het {n}-pakket", any: "een IPTV-abonnement", m: "{x} maanden", m1: "1 maand",
-          free: "+{x} gratis", c: "{x} verbinding(en)", next: "Stuur me alstublieft de volgende stappen." },
-    pt: { hi: "Olá!", q: "Tenho uma pergunta sobre o seu serviço IPTV ({s}).", help: "Preciso de ajuda com o meu IPTV ({s}).",
-          order: "Gostaria de encomendar {p} ({s}):", plan: "o plano {n}", any: "uma assinatura IPTV", m: "{x} meses", m1: "1 mês",
-          free: "+{x} grátis", c: "{x} conexão(ões)", next: "Por favor, envie-me os próximos passos." },
-    tr: { hi: "Merhaba!", q: "IPTV hizmetiniz hakkında bir sorum var ({s}).", help: "IPTV'm için yardıma ihtiyacım var ({s}).",
-          order: "{p} sipariş etmek istiyorum ({s}):", plan: "{n} paketini", any: "Bir IPTV aboneliği", m: "{x} ay", m1: "1 ay",
-          free: "+{x} ücretsiz", c: "{x} bağlantı", next: "Lütfen sonraki adımları iletin." },
-    ar: { hi: "مرحباً!", q: "لدي سؤال حول خدمة IPTV الخاصة بكم ({s}).", help: "أحتاج إلى مساعدة في IPTV الخاص بي ({s}).",
-          order: "أرغب في طلب {p} ({s}):", plan: "باقة {n}", any: "اشتراك IPTV", m: "{x} أشهر", m1: "شهر واحد",
-          free: "+{x} مجاناً", c: "{x} اتصال", next: "يرجى إرسال الخطوات التالية." },
-    pl: { hi: "Dzień dobry!", q: "Mam pytanie dotyczące Państwa usługi IPTV ({s}).", help: "Potrzebuję pomocy z moim IPTV ({s}).",
-          order: "Chciałbym zamówić {p} ({s}):", plan: "pakiet {n}", any: "subskrypcję IPTV", m: "{x} mies.", m1: "1 miesiąc",
-          free: "+{x} gratis", c: "{x} połączenie/a", next: "Proszę o przesłanie kolejnych kroków." }
+  var CONN = { de: ["Verbindung", "Verbindungen"], es: ["conexi\u00f3n", "conexiones"], pt: ["conex\u00e3o", "conex\u00f5es"], tr: ["ba\u011flant\u0131", "ba\u011flant\u0131"],
+               fr: ["connexion", "connexions"], en: ["connection", "connections"], nl: ["verbinding", "verbindingen"] };
+  var MSG = {
+    de: ["Hallo, ich m\u00f6chte das Paket {p}{x}, wie kann ich bezahlen?", "Hallo, ich m\u00f6chte ein IPTV-Abo, wie kann ich bezahlen?"],
+    es: ["Hola, quiero el plan {p}{x}, \u00bfc\u00f3mo puedo pagar?", "Hola, quiero una suscripci\u00f3n IPTV, \u00bfc\u00f3mo puedo pagar?"],
+    pt: ["Ol\u00e1, quero o plano {p}{x}, como posso pagar?", "Ol\u00e1, quero uma assinatura IPTV, como posso pagar?"],
+    tr: ["Merhaba, {p} paketini{x} istiyorum, nas\u0131l \u00f6deme yapabilirim?", "Merhaba, bir IPTV aboneli\u011fi istiyorum, nas\u0131l \u00f6deme yapabilirim?"],
+    fr: ["Bonjour, je veux le plan {p}{x}, comment je peux payer ?", "Bonjour, je veux un abonnement IPTV, comment je peux payer ?"],
+    en: ["Hi, I want the {p} plan{x}, how can I pay?", "Hi, I want an IPTV subscription, how can I pay?"],
+    nl: ["Hallo, ik wil het pakket {p}{x}, hoe kan ik betalen?", "Hallo, ik wil een IPTV-abonnement, hoe kan ik betalen?"]
   };
-  function f(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k] == null ? "" : o[k]; }); }
-  function translate(t, lang) {
-    var T = L[lang] || L.en, s = location.hostname.replace(/^www\./, "");
-    var price = (t.match(/(?:[$€£]\s?\d+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?\s?(?:€|\$|£|EUR|USD|GBP|CAD|TL|₺)(?![a-z]))/i) || [])[0];
-    var mo = t.match(/(\d+)\s*(?:months?|mois|monate?n?|monat|ay\b|meses|mes\b|mesi|mese|maanden|maand|mies)/i);
-    var bonus = t.match(/\+\s?(\d+)/);
-    var con = t.match(/(\d+)\s*(?:connections?|connexions?|verbindung(?:en)?|bağlantı|écrans?|screens?|conexi|connession|schermi|apparaten|ekran)/i)
-           || t.match(/(?:écrans?|screens?|connections?)\s*:\s*(\d+)/i);
-    var name = (t.match(/\b(Bronze|Silver|Gold|Platinum|Premium|Exclusive|Exclusif|Diamond|Basic|Standard|VIP|Starter|Pro|Ultra)\b/i) || [])[1];
-    if (!mo && /\b(yearly|annual|year|jährlich|jahres|annuel|annuelle|yıllık|anual|annuale|jaarlijks|roczn)/i.test(t)) mo = [0, "12"];
-    if (price || mo || name) {
-      var d = [];
-      if (mo) d.push((mo[1] === "1" ? T.m1 : f(T.m, { x: mo[1] })) + (bonus ? " " + f(T.free, { x: bonus[1] }) : ""));
-      if (con) d.push(f(T.c, { x: con[1] }));
-      if (price) d.push(price.trim());
-      return T.hi + " " + f(T.order, { p: name ? f(T.plan, { n: name }) : T.any, s: s }) + (d.length ? " " + d.join(" · ") + "." : "") + " " + T.next;
+
+  function txt(el) { return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function lang() {
+    var l = CFG.lang;
+    var path = location.pathname;
+    if (CFG.redirect) { try { var r = new URL(document.referrer); if (r.host === location.host) path = r.pathname; } catch (x) {} }
+    if (CFG.langByPath) for (var p in CFG.langByPath) if (path.indexOf(p) === 0) l = CFG.langByPath[p];
+    l = (l || document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+    return MSG[l] ? l : "en";
+  }
+  function packKey(s) { s = String(s || ""); for (var i = 0; i < KEYS.length; i++) if (KEYS[i][1].test(s)) return KEYS[i][0]; return ""; }
+  function param(href, names) {
+    if (!href || href.indexOf("?") < 0) return "";
+    try { var u = new URL(href, location.href); for (var i = 0; i < names.length; i++) { var v = u.searchParams.get(names[i]); if (v) return v; } } catch (e) {}
+    return "";
+  }
+  function digit(s) { var m = String(s || "").match(/\d+/); return m ? parseInt(m[0], 10) : 0; }
+
+  /* ---- price table (fallback when the card price cannot be read) */
+  function table() {
+    var t = CFG.prices;
+    if (CFG.pricesByPath) for (var p in CFG.pricesByPath) if (location.pathname.indexOf(p) === 0) t = CFG.pricesByPath[p];
+    return t;
+  }
+  function fmt(v, t) {
+    var s = v.toFixed(2);
+    var f = (t && t.fmt) || "eu";
+    if (f === "us") return "$" + s;
+    if (f === "euro-en") return "\u20ac" + s;
+    return s.replace(".", ",") + " \u20ac";
+  }
+  function total(key, n) {
+    var t = table(); if (!t || !t.p || !t.p[key]) return "";
+    var p = t.p[key], m = t.m == null ? 0.9 : t.m, v;
+    if (n <= 1) v = p;
+    else if (t.rule === "plain") v = Math.round(p * (1 + (n - 1) * m) * 100) / 100;
+    else v = Math.round((Math.round(p * (1 + (n - 1) * m)) - 0.01) * 100) / 100;
+    return fmt(v, t);
+  }
+
+  /* ---- card reading */
+  function isBuyText(t) { return t && t.length <= 42 && BUY.test(t); }
+  function buyCount(el) {
+    var n = 0, b = el.querySelectorAll("a,button,[role=button]");
+    for (var i = 0; i < b.length; i++) if (role(b[i])) n++;
+    return n;
+  }
+  function findCard(btn) {
+    var el = btn.parentElement, depth = 0;
+    while (el && el !== document.body && depth < 10) {
+      if (PRICE.test(txt(el))) return buyCount(el) <= 1 ? el : null;
+      el = el.parentElement; depth++;
     }
-    if (/need (some )?help|besoin d'aide|brauche hilfe|yardıma ihtiyacım|necesito ayuda|bisogno di aiuto|hulp nodig|preciso de ajuda|potrzebuję pomocy|probl[eè]m|not working|ne (marche|fonctionne) pas|funktioniert nicht|çalışmıyor|no funciona|support/i.test(t))
-      return T.hi + " " + f(T.help, { s: s });
-    return T.hi + " " + f(T.q, { s: s });
+    return null;
   }
-  var WA = /^(?:https?:)?\/\/(?:wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i;
-  function fix(url) {
-    try {
-      if (!WA.test(url)) return url;
-      var u = new URL(url, location.href), lang = visitorLang(), t = u.searchParams.get("text") || "";
-      if (t && msgLang(t) === lang) return url;
-      u.searchParams.set("text", translate(t, lang));
-      return u.toString();
-    } catch (e) { return url; }
+  function struck(el, card) {
+    for (var e = el; e && e !== card.parentElement; e = e.parentElement) {
+      if (/^(S|DEL|STRIKE)$/.test(e.tagName)) return true;
+      try { if (/line-through/.test(getComputedStyle(e).textDecorationLine || getComputedStyle(e).textDecoration)) return true; } catch (x) {}
+    }
+    return false;
   }
-  window.spWaFix = fix;
-  function onPress(e) {
-    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a || !WA.test(a.getAttribute("href") || "")) return;
-    var nu = fix(a.href);
-    if (nu !== a.href) a.setAttribute("href", nu);
+  function cardPrice(card) {
+    if (CFG.noCardPrice) return "";
+    var best = null, bs = 0, all = card.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], t = txt(el);
+      if (!t || t.length > 14 || !FULLP.test(t) || !/[\u20ac\u00a3$\u20ba]|eur|usd|tl/i.test(t)) continue;
+      if (el.closest("a,button") || struck(el, card)) continue;
+      var fs = 0; try { fs = parseFloat(getComputedStyle(el).fontSize) || 0; } catch (x) {}
+      if (fs > bs) { bs = fs; best = t; }
+    }
+    return best ? best.replace(/\s+/g, " ").replace(/(\d)\s?\u20ac/, "$1 \u20ac") : "";
   }
-  /* window + capture: runs before the site's own click handlers; pointer/touch/key come before the click itself */
-  ["pointerdown", "mousedown", "touchstart", "keydown", "click"].forEach(function (t) {
-    window.addEventListener(t, onPress, { capture: true, passive: true });
-  });
-  var op = window.open;
-  window.open = function (url) {
-    var args = Array.prototype.slice.call(arguments);
-    if (typeof url === "string") args[0] = fix(url);
-    return op.apply(window, args);
-  };
+  function cardName(btn, card) {
+    var attrs = ["data-plan-name", "data-plan", "data-pack", "data-name", "data-title", "data-product"];
+    for (var i = 0; i < attrs.length; i++) {
+      var v = btn.getAttribute(attrs[i]) || (card && card.getAttribute(attrs[i]));
+      if (v && packKey(v)) return v;
+    }
+    if (!card) return "";
+    var hs = card.querySelectorAll("h2,h3,h4,h5,strong,b,[class*=name],[class*=title]");
+    for (var j = 0; j < hs.length; j++) { var t = txt(hs[j]); if (t && t.length <= 40 && packKey(t)) return t; }
+    return txt(card).slice(0, 160);
+  }
+  function connIn(root, card) {
+    function q(sel) {
+      var l = root.querySelectorAll(sel);
+      for (var i = 0; i < l.length; i++) { if (root === card) return l[i]; var c = findCard(l[i]); if (!c || c === card) return l[i]; }
+      return null;
+    }
+    var sel = q('select[name*="conn" i],select[id*="conn" i],select[class*="conn" i],select[name*="screen" i],select[name*="device" i],select[data-conn]');
+    if (sel && digit(sel.value)) return digit(sel.value);
+    var inp = q('input[type=number][name*="conn" i],input[type=number][class*="conn" i],input[type=number][id*="conn" i],input[type=range][class*="conn" i]');
+    if (inp && digit(inp.value)) return digit(inp.value);
+    var chk = q('input[type=radio][name*="conn" i]:checked,input[type=radio][name*="screen" i]:checked,input[type=radio][name*="device" i]:checked');
+    if (chk && digit(chk.value)) return digit(chk.value);
+    var cnt = q('[data-conn-value],[data-connections],[data-conn-count],[class*="stepper"] [class*="val"],[class*="stepper"] [class*="count"],[class*="conn"] [class*="count"],[class*="conn"] [class*="num"],[class*="conn"] [class*="value"],[class*="conn"] output,[class*="count"][class*="conn"],[class*="qty"] [class*="num"],[class*="qty"] [class*="value"]');
+    if (cnt) { var d = digit(txt(cnt) || cnt.getAttribute("data-conn-count") || cnt.getAttribute("data-connections") || cnt.getAttribute("data-conn-value")); if (d && d <= 10) return d; }
+    var act = q('[class*="conn"] .active,[class*="conn"] .is-active,[class*="conn"] .selected,[class*="conn"] [aria-pressed="true"],[class*="conn"] [aria-checked="true"],[class*="screen"] .active,[class*="device"] .active');
+    if (act && digit(txt(act))) return digit(txt(act));
+    return 0;
+  }
+  function connections(btn, card, href) {
+    var up = digit(param(href, ["n", "conn", "connections", "v", "screens", "devices"]));
+    if (CFG.connFromHref && up) return up;
+    var c = (card && connIn(card, card)) || (CFG.pageConn && connIn(document, card)) || up || 1;
+    return c >= 1 && c <= 10 ? c : 1;
+  }
+
+  /* ---- what is a buy button */
+  function role(t) {
+    if (!t || !t.getAttribute) return "";
+    if (t.closest("[data-no-wa-only]")) return "";
+    var href = t.getAttribute("href") || "", label = txt(t) || t.value || "";
+    if (CFG.extra && t.matches(CFG.extra)) return "extra";
+    if (href && CK.test(href.replace(/^https?:\/\/[^\/]+/i, "")) && (!/^https?:/i.test(href) || href.indexOf(location.host) > 0)) return "ck";
+    if (t.closest("form")) return "";
+    if (/^(mailto:|tel:|sms:)/i.test(href)) return "";
+    if (/whats\s?app/i.test(label) || /\bwa\b|btn-wa|whatsapp|wa-float/i.test(String(t.className || ""))) return "";
+    if (t.hasAttribute("aria-expanded") || t.hasAttribute("aria-controls") || t.closest("summary,details,[class*=faq],[id*=faq],[class*=accordion],[class*=Faq],[class*=Accordion]")) return "";
+    if (/wa\.me|api\.whatsapp\.com/i.test(href)) return isBuyText(label) ? "wa" : "";
+    if (href && !/^#!?$/.test(href) && !/^javascript:/i.test(href)) return "";
+    return isBuyText(label) ? "btn" : "";
+  }
+
+  function build(btn, href) {
+    var card = findCard(btn);
+    var raw = param(href, ["plan", "pack", "paket", "package", "plano", "offer", "offre"]) || cardName(btn, card);
+    var key = packKey(raw);
+    if (!key) return compose("", 1, "");
+    var n = connections(btn, card, href);
+    return compose(key, n, (card && cardPrice(card)) || total(key, n));
+  }
+  function compose(key, n, price) {
+    var L = lang();
+    if (!key) return MSG[L][1];
+    var p = ((CFG.names && CFG.names[key]) || (NAMES[L] || NAMES.en)[key]) + (n > 1 ? " \u00b7 " + n + " " + CONN[L][1] : "");
+    return MSG[L][0].replace("{p}", p).replace("{x}", price ? " (" + price + ")" : "");
+  }
+  function waUrl(msg) { return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(msg); }
+  function open(url) {
+    /* a detached link: opens a new tab like the site's WhatsApp links, and the message is not rewritten by other scripts */
+    var a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.click();
+  }
+  window.waOnlyMessage = function (el) { return build(el, el.getAttribute("href") || ""); };
+  if (CFG.redirect) {   /* the old checkout / order page: straight to WhatsApp (plan and connections from the link when given) */
+    var h = location.href, k = packKey(param(h, ["plan", "pack", "paket", "package", "plano", "offer", "offre"]));
+    var n0 = digit(param(h, ["n", "conn", "connections", "v"])) || 1; if (n0 > 10) n0 = 1;
+    var u0 = waUrl(compose(k, n0, k ? total(k, n0) : ""));
+    var f = document.getElementById("wa-go"); if (f) f.href = u0;
+    location.replace(u0);
+    return;
+  }
+
+  window.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("a,button,[role=button],input[type=submit]") : null;
+    var r = role(t);
+    if (!r) return;
+    if (r === "btn" && !findCard(t) && !CFG.looseButtons) return;
+    if (r === "wa" && !findCard(t)) return;   /* a WhatsApp link outside a plan card: general contact, left as it is */
+    e.preventDefault(); e.stopImmediatePropagation();
+    var msg = build(t, t.getAttribute("href") || "");
+    window.__waLast = msg;
+    open(waUrl(msg));
+  }, true);
 })();
 </script>
-</body>
-</html>
+</body></html>
